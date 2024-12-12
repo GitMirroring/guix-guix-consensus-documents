@@ -5,7 +5,7 @@
 + Issue: 66844
 + Status: pending
 + Supporter: Simon Tournier
-+ Co-supporters:
++ Co-supporters: Noé Lopez
 
 * Summary
 
@@ -19,10 +19,11 @@ about the direction it is evolving in.
 The current way that we add new features to Guix has been good for early
 development, but it is starting to show its limits as Guix becomes a broadly
 used system with many contributors.  Changes might be slowed down by the lack
-of structure to acquire consensus.  This is a proposal for a more principled
-RFC process to make it a more integral part of the overall development
-process, and one that is followed consistently to introduce substantial
-features.
+of structure to acquire consensus, lack of a central place to consult
+contributors and users, and lack of clear deadlines.  This is a proposal for a
+more principled RFC process to make it a more integral part of the overall
+development process, and one that is followed consistently to introduce
+substantial features.
 
 There are a number of changes that are significant enough that they could
 benefit from wider community consensus before being introduced.  Either
@@ -33,21 +34,31 @@ Therefore, the purpose of this RFC is to introduce a process that allows to
 bring the discussion upfront and strengthen decisions.  This RFC is used to
 bootstrap the process and further RFCs can be used to refine the process.
 
-Note that this process does not cover most of the changes.  It covers
-significant changes, for some examples:
+It covers significant changes, where “significant” means any change that could
+only be reverted at a high cost, or any change with the potential to disrupt
+user scripts and programs or user workflows.  Examples include:
 
- + change of inputs style
-   (Removing input labels from package definitions, #49169)
- + introduction of =guix shell= and deprecation of =guix environment=
-   (Add 'guix shell' to subsume 'guix environment', #50960)
- + introduction of authentication mechanism (Trustable "guix pull", #22883)
- + changes in policy (Add "Deprecation Policy", #72840)
- + collaboration via team and branch-features
-   (several places mailing list guix-devel)
+  - changing the <package> record type and/or its interfaces;
+  - adding or removing a ‘guix’ sub-command;
+  - changing the channel mechanism;
+  - changing project policy such as teams, decision-making, the
+    deprecation policy or this very document;
+  - changing the contributor workflow and related infrastructure
+    (mailing lists, source code repository and forge, continuous
+    integration, etc.)
 
-* Detail design
+For concrete past examples where this RFC process would be helpful:
 
-** When you need to follow this process
+ - Removing input labels from package definitions, #49169
+ - Add 'guix shell' to subsume 'guix environment', #50960
+ + Trustable "guix pull", #22883
+ + Add "Deprecation Policy", #72840
+ + Collaboration via team and branch-features, several places over all the
+   mailing lists.
+
+* Detailed Design
+
+** When To Follow This Trocess
 
 This process is followed when one intends to make "substantial" changes to the
 Guix project.  What constitutes a "substantial" change is evolving based on
@@ -65,8 +76,12 @@ Certain changes do not require an RFC:
   - Adding, updating packages, removing outdated packages
   - Fixing security updates and bugs that don't break interfaces
 
-A patch submission to Debbugs that contains any of the afore-mentioned
-substantial changes may be asked to first submit a RFC.
+For general day-to-day contributions, please follow the regular process as
+described by manual sections "Submitting Patches", "Reviewing the Work of
+Others", "Teams" and "Making Decisions".
+
+A patch submission that contains any of the aforementioned substantial changes
+may be asked to first submit a RFC.
 
 ** How the process works
 
@@ -84,26 +99,26 @@ that the RFC process is not a prospective brainstorming and the proposal
 formalize an idea for making it happen.
 
 The submission of a proposal does not require an implementation.  However, to
-improve the chance of a successful RFC, it might be recommended to have an
-idea for implementing it.  If an implementation is attached to the detailed
-design, it might help the discussion.
+improve the chance of a successful RFC, it is ecommended to have an idea for
+implementing it.  If an implementation is attached to the detailed design, it
+might help the discussion.
 
 At this point, at least one other person must volunteer to be "co-supporter".
 The aim is to improve the chances that the RFC is both desired and likely to
 be implemented.
 
 Once supporter and co-supporter(s) are committed in the RFC process, the
-review discussion starts.  Advertisement of the RFC on the mailing-lists
-guix-devel is mandatory and IRC and other Guix communities are recommended.
+review discussion starts.  Publicizing of the RFC on the project's mailing
+list named guix-devel is mandatory, and on other main communication channels
+is highly recommended.
 
 After a number of rounds of review, the discussion should settle and a general
-consensus should emerge.  If the RFC is successful then authors may contribute
-to the implementation.  This bit is left intentionally vague and should be
-refined in the future.
+consensus should emerge.  Please follow the "Decision Process" and "Timeline"
+sections.
 
 A successful RFC is not a rubber stamp, and in particular still does not mean
 the feature will ultimately be merged; it does mean that in principle all the
-major stakeholders have agreed to the feature and are amenable to merging it.
+participants have agreed to the feature and are amenable to merging it.
 
 An unsuccessful RFC is *not* a judgment on the value of the work, so a refusal
 should rather be interpreted as “let’s discuss again with a different angle”.
@@ -123,51 +138,58 @@ The co-supporter doesn't necessarily have to agree with all the points of the
 RFC but should generally be satisfied that the proposed additions are a good
 thing for the community.
 
-The Guix projects ensures that a team of co-supporters – the RFC team – remain
-available for any new RFCs that don’t find any co-supporters.  This team
-should be added to the etc/teams.scm file.
-
 ** Timeline
 
-The lifetime of an RFC is structured into the following periods:
+The lifetime of an RFC is structured into the following recommended periods:
+
   submission (7d) ⟶ comments (30–60d) ⟶ last call (14d) ⟶ withdrawn OR final
 
-*** Submission
+The author may withdraw their RFC proposal at any time; and it might be
+submitted again.
 
-The author submits their proposal to the patches mailing list and the RFC team
-which will read the proposal and can advise the author on improving their RFC.
-This first round of review is provided only to help the author and should not
-reflect personal bias or opinions.
+*** Submission (up to 7 days)
 
-If seven days have passed without answer or the author thinks that his
-RFC is ready then he may move on to the comment period.
+The author submits their RFC proposal as a regular patch and look for
+co-supporter(s). See 'Co-supporter' section.
 
-*** Comment
+Once the RFC is co-supported, it marks the start of a discussion period.
 
-The author publishes their RFC to guix-devel and starts a discussion period of
-at least 30 days.  It is up to the supporter and co-supporter to ensure that
-sufficient discussion is solicited. Make sure that all have the time for
+*** Comment (at least 30 days, up to 60 days)
+
+The comment period starts once the author publishes their RFC to guix-devel,
+then the proposal is freely discussed for a period of at least 30 days.  It is
+up to the supporter and co-supporter(s) to ensure that sufficient discussion
+is solicited.  Please make sure that all have the time and space for
 expressing their comments.  The proposal is about significant changes, thus
-more time is better than less.
+more opinions is better than less.
 
 The author is encouraged to publish updated versions of their RFC at any point
 during the discussion period.
 
-Once the discussion goes stale or after 60 days, the author should publish or
-keep their final version and move into the last call period.
+Once the discussion goes stale or after 60 days, the author must summarize the
+state of the conversation and keep the final version.
 
-*** Last call
+It moves to the last call period.
 
-The author publishes a final version of the RFC and a 14 day period is given
-for people to express their agreement or disagreement.  If a positive
-consensus is reached the RFC becomes final and the changes should be applied
-in less than six months.
+*** Last call (up to 14 days)
 
-If no consensus can be reached or the changes were not applied in less than
-six months, the RFC becomes withdrawn and is archived.  The author may also
-withdraw their RFC at any point.
+The author publishes a final version of the RFC and a last grace period of 14
+days is granted.  People are asked to agree or disagree by commenting:
 
-** Decision making: consensus
+ - +1 / LGTM: I support
+ - =0 / LGTM: I will live with it
+ - -1: I disagree with this proposal
+
+At least half of people with commit acces must express their voice with the
+keys above during this last call.  We need to be sure that the RFC had been
+read by people committed to take care of the project, since it proposes an
+important change.
+
+When a positive consensus is reached, the RFC becomes effective.  If not, the
+proposal is archived and the statu quo continues.
+
+
+** Decision Making: consensus
 
 It is expected from all contributors, and even more so from committers, to
 help build consensus and make decisions based on consensus.  By using
@@ -190,18 +212,12 @@ Once a consesus is made, a committer should do the following to merge the RFC:
  1. Fill in the remaining metadata in the RFC header, including links for the
     original Debbugs submission.
  2. Commit everything.
- 3. Announce the establishment of the RFC to all the stakeholders.
- 4. Ensure the RFC is applied within six months.
+ 3. Announce the establishment of the RFC to all.
 
 ** Template of RFC
 
-# Ludovic Courtès:
-# I’d go for one format, preferably Markdown because we have a library to
-# parse it.
-
 The structure of the RFC is captured by the template; see the file
-rfc/0000-template.txt.  It is recommended to write using markup language as,
-for example, Org-mode or Markdown or reStructuredText.
+rfc/0000-template.txt.  Please use Markdown as markup language.
 
 ** Backward Compatibility
 
