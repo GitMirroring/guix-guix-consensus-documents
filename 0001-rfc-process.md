@@ -1,242 +1,222 @@
-title: Request-For-Comment process
-Issue: 66844
-Status: pending
-Supporter: Simon Tournier
-Co-supporters: Noé Lopez
-date: 2023-10-31
+title: Requests-for-Comment Process
+id: 000
+status: submitted
+discussion: https://issues.guix.gnu.org/74736
+authors: Simon Tournier, Noé Lopez, Ludovic Courtès
+supporters: ?
+submitted: 2024-12-12
+date: 2025-01-15
 ---
 
 # Summary
 
-The “RFC” (request for comments) process is intended to provide a consistent
-and structured path for major changes to enter the Guix project, so that all
-stakeholders can make decisions collectively and be confident about the
-direction it is evolving in.
+This document describes the _request for comments_ (RFC) process of the
+Guix project.  The RFC process is intended to provide a consistent and
+structured way to propose, discuss, and decide on major changes
+affecting the project.  It aims to draw attention of community members
+on important decisions, technical or not, and to give them a chance to
+weigh in.
 
 # Motivation
 
-Guix becomes a broadly used system with many contributors and the way we add
-new features has been good but starts to show its limits.  The lack of a clear
-process easy to consult makes difficult to share a common evolution.
+Day-to-day work on Guix revolves around informal interactions, peer
+review, and consensus-based decision making.  As the community grows, so
+does the stream of proposed changes, and no single person is able to
+keep track of all of them.
 
-There are a number of changes that are significant enough that they could
-benefit from wider community consensus before being introduced.  Either
-because they introduce new concepts, big changes or are controversial enough
-that not everybody will consent on the direction to take.
+The RFC process is a mechanism to determine whether a proposed change is
+“significant” enough to require attention from the community at large
+and if so, to provide a documented way to bring about broad community
+discussion and to collectively decide on the proposal.
 
-Therefore, the purpose of this RFC is to introduce a process that allows to
-bring the discussion upfront and strengthen decisions.  This RFC is used to
-bootstrap the process and further RFCs can be used to refine the process.
+A change may be deemed “significant” when it could only be reverted at a
+high cost or, for technical changes, when it has the potential to
+disrupt user scripts and programs or user workflows.  Examples include:
 
-It covers significant changes, where “significant” means any change that could
-only be reverted at a high cost, or any change with the potential to disrupt
-user scripts and programs or user workflows.  Examples include:
+- changing the `<package>` record type and/or its interfaces;
+- adding or removing a `guix` sub-command;
+- changing the channel mechanism;
+- changing project governance policy such as teams, decision making, the
+  deprecation policy, or this very document;
+- changing the contributor workflow and related infrastructure (mailing
+  lists, source code repository and forge, continuous integration, etc.)
 
--   changing the <package> record type and/or its interfaces;
--   adding or removing a 'guix' sub-command;
--   changing the channel mechanism;
--   changing project policy such as teams, decision-making, the
-    deprecation policy or this very document;
--   changing the contributor workflow and related infrastructure
-    (mailing lists, source code repository and forge, continuous
-    integration, etc.)
+# Detailed Design
 
-# Detailed design
+## When to Follow This Process
 
-## When to follow this process
+The RFC process applies only to “significant” changes, which include:
 
-This process is followed when one intends to make “significant” changes to the
-Guix project.  What constitutes a “significant” change may include the
-following:
+- changes that modify user-facing interfaces that may be relied on
+  (command-line interfaces, core Scheme interfaces);
+- big restructuring of packages;
+- hard to revert changes;
+- significant project infrastructure or workflow changes;
+- governance or changes to the way we collaborate.
 
--   Changes that modify user-facing interfaces that may be relied on
-    -   Command-line interfaces
-    -   Core Scheme interfaces
--   Big restructuring of packages
--   Hard to revert changes
--   Governance or changes to the way we collaborate
+Someone submitting a patch for any such change may be asked to submit an
+RFC first.
 
-Certain changes do not require an RFC:
+Most day-to-day contributions do *not* require an RFC; examples include:
 
--   Adding, updating packages, removing outdated packages
--   Fixing security updates and bugs that don’t break interfaces
+- adding or updating packages, removing outdated packages;
+- fixing security issues and bugs in a way that does not change
+  interfaces;
+- updating the manual, updating translations;
+- changing the configuration of systems part of project infrastructure
+  in a user-invisible way.
 
-A patch submission that contains any of the aforementioned substantial changes
-may be asked to first submit a RFC.
+These day-to-day contributions remain governed by the process described
+by the manual in its “Contributing” chapter.
 
-For general day-to-day contributions, please follow the regular process as
-described by the manual, for example sections “Submitting Patches”, “Reviewing
-the Work of Others”, “Teams” and “Making Decisions”.
+## How the Process Works
 
-## How the process works
+1. Clone https://git.savannah.gnu.org/git/guix/requests-for-comments.git .
+2. Copy `0000-template.md` to `00XY-short-name.md` where `short-name`
+   is a short descriptive name long and `XY` is the sequence number.
+3. Write your RFC following the template’s structure.  The RFC must not
+   be prospective; it must formalize an idea and sketch a plan to
+   implement it, even if not all details are known.  If it intends to
+   deprecate a previously-accepted RFC, it must explicitly say so.
+4. Submit the RFC as a patch to `guix-patches@gnu.org`.
+5. Announce your RFC at `guix-devel@gnu.org` and look for *supporters*:
+   one or more people who will support the RFC and participate in
+   discussions by your side (see below).
 
-1.  Clone <https://git.savannah.gnu.org/git/guix.git>
-2.  Copy rfc/0000-template.md to rfc/00XY-good-name.md where good-name
-    is descriptive but not too long and XY increments
-3.  Fill RFC
-4.  Submit to guix-patches@gnu.org
-5.  Announce your RFC to guix-devel@gnu.org
+The RFC is *submitted* once it has at least one supporter in addition to
+the author(s).
 
-Make sure the RFC proposal is as well-written as you would expect the final
-version of it to be.  It does not mean that all the subtleties must be
-considered at this point since that is the aim of Comment period.  It means
-that the RFC process is not a prospective brainstorming and the RFC proposal
-formalize an idea for making it happen.
+## Supporters
 
-The submission of a RFC proposal does not require an implementation.  However,
-to improve the chance of a successful RFC, it is recommended to have an idea
-for implementing it.  If an implementation is attached to the detailed design,
-it might help the discussion.
+A supporter is a contributor sufficiently familiar with the project’s
+practices, hence it is recommended, but not mandatory, to be a team
+member.  Supporters do not have to agree with all the points of the RFC
+but should generally be satisfied that the proposed additions are a good
+thing for the community.
 
-At this point, at least one other person must volunteer to be “co-supporter”.
-The aim is to improve the chances that the RFC is both desired and likely to
-be implemented.  See “Co-supporter” section.
-
-Once supporter and co-supporter(s) are committed in the RFC process, the
-discussion starts.  Publicizing of the RFC on the project’s mailing list named
-guix-devel is mandatory, and on other main communication channels is highly
-recommended.
-
-After a number of rounds of comments, the discussion should settle and a
-general consensus should emerge.  Please follow the “Decision Making” and
-“Timeline” sections.
-
-A successful RFC is not a rubber stamp, and in particular still does not mean
-the feature will ultimately be merged; it does mean that in principle all the
-participants have agreed to the feature and are amenable to merging it.
-
-An unsuccessful RFC is **not** a judgment on the value of the work, so a
-refusal should rather be interpreted as “let's discuss again with a different
-angle”. The last state of an unsuccessful RFC is archived under the directory
-rfc/withdrawn/ and the status quo continues.
-
-When time passing, a successful RFC might be replaced by another successful
-RFC.  The status of the former is thus modified and becomes 'deprecated'; it
-is archived under the directory rfc/deprecated.
-
-At the end of the process, the status of the RFC is either successful,
-withdrawn or deprecated.
-
-## Co-supporter
-
-A co-supporter is a contributor sufficiently familiar with the project's
-practices, hence it is recommended, but not mandatory, to be a team member or
-a contributor with commit access.  The co-supporter helps the supporter, they
-are both charged with keeping the RFC moving through the process.  The
-co-supporter role is to help the RFC supporter by being the timekeeper and
-helps in pushing forward until process completion.
-
-The co-supporter doesn’t necessarily have to agree with all the points
-of the RFC but should generally be satisfied that the proposed additions
-are a good thing for the community.
+Supporters help the author(s) by participating in discussions, amending
+the document as it is being discussed, and acting as timekeepers.
 
 ## Timeline
 
 The lifetime of an RFC is structured into the following recommended
 periods:
 
+![diagram.svg](Diagram of the RFC process.)
+
+```dot <- TODO: make this a separate file
 digraph "RFC Timeline" {
-    submission[label=<Submission Period<br />7 days>]
+    submission[label=<Submission Period<br />up to 7 days>]
     comments[label=<Discussion Period<br />30–60 days>]
-    last_call[label=<Deliberation Period<br />14 days>]
+    deliberation[label=<Deliberation Period<br />14 days>]
     withdrawn[label=Withdrawn, shape=rectangle]
     final[label=Final, shape=rectangle]
     
     submission -> comments
     submission -> withdrawn
-    comments -> last_call
-    last_call -> withdrawn
-    last_call -> final
+    comments -> deliberation
+    deliberation -> withdrawn
+    deliberation -> final
     
     withdrawn -> submission [label="New version"]
     
     comments -> withdrawn
 }
+```
 
-The author may withdraw their RFC proposal at any time; and it might be
-submitted again using a new issue number.
+The subsections below detail the various stages and their duration.
 
-### Submission (up to 7 days)
+### Submission Period (up to 7 days)
 
-Anyone might be author and submits their RFC proposal as a regular patch and
-look for co-supporter(s). See “Co-supporter” section.
+Anyone can author and submit an RFC as a regular patch and look for
+supporters (see below).  The RFC is *submitted* once it has one or more
+supporters; the next step is the *discussion period*.
 
-Once the RFC proposal is co-supported, it marks the start of a Comment period.
+Author(s) may withdraw their RFC at any time; they can resubmit it again
+later, possibly under a new RFC number.
 
-### Comment (at least 30 days, up to 60 days)
+### Discussion Period (at least 30 days, up to 60 days)
 
-The Comment period starts once the author publishes their RFC to guix-devel,
-then the RFC is freely discussed by anyone for a period of at least 30 days.
-It is up to the supporter and co-supporter(s) to ensure that sufficient
-discussion is solicited.
+Once submitted, the RFC is publicly discussed; authors are encouraged to
+publish updated versions incorporating feedback during the discussion.
 
-Please make sure that all have the time and space for expressing their
-comments.  The RFC is about significant changes, thus more opinions is better
-than less.
+Once the discussion settles, at the latest after 60 days, the author(s)
+publish a final version, leading to the *deliberation period*.
 
-The author is encouraged to publish updated versions of their RFC at any point
-during the discussion period.
+### Deliberation Period (14 days)
 
-Once the discussion goes stale or after 60 days, the author must summarize the
-state of the conversation and keep the final version.
+All members of any team of the Guix project can participate in
+deliberation and are encouraged to do so.
 
-It moves to the last call period.
+Once the final version is published, team members have 14 days to send
+one of the following replies on the patch-tracking entry of the RFC:
 
-### Last call (up to 14 days)
+- “I support”, meaning that one supports the proposal);
+- “I accept”, meaning that one consents to the implementation of the
+  proposal;
+- “I disapprove”, meaning that one opposes the implementation of the
+  proposal.  A team member sending this reply must have actively
+  proposed alternative solutions during the discussion period.
 
-Once the final version is published, team members have 14 days to cast one of
-the following replies on the patch-tracking entry about the RFC:
+The RFC is *accepted* if (1) at least 25% of all team members send a
+reply, and (2) no one disagrees.  In other cases, the RFC is
+*withdrawn*.
 
-- Support: meaning that support in principle;
-- Accept: meaning no opposition in principle;
-- Disagree: meaning opposed in principle.
+Deliberation aims at consolidating consensus; see “Decision Making”
+below.
 
-This deliberation period strengthens the consensus; see “Decision Making”.
+RFC acceptance is not a rubber stamp; in particular, it does not mean
+the proposal will effectively be implemented, but it does mean that all
+the participants consent to its implementation.
 
-The RFC is accepted if (1) at least 25% of the team members cast a reply, and
-(2) no one disagrees.  In other cases, the RFC is withdrawn.
-
-Anyone who is on a team (see file ‘teams.scm’) is a deliberating member and is
-asked to reply.
+Similarly, withdrawal does not necessarily equate with rejection; it
+could mean that more discussion and thought is needed before ideas in
+the RFC are accepted by the community.
 
 ## Decision Making
 
-It is expected from all contributors, and even more so from team members, to
-help in building consensus.  By using consensus, we are committed to finding
-solutions that everyone can live with.
+Contributors and even more so team members are expected to help build
+consensus.  By using consensus, we are committed to finding solutions
+that everyone can live with.
 
-It implies that no decision is made against significant concerns and these
-concerns are actively resolved with proposals that work for everyone.  A
-contributor wishing to block a proposal bears a special responsibility for
-finding alternatives, proposing ideas/code or explaining the rationale for the
-status quo.
-
-As a deliberating member, when replying “Disagree”, you mean (1) you cannot
-live with the RFC and (2) you have been active and helping in discussing the
-RFC during the Comment period.
+Thus, no decision is made against significant concerns; these concerns
+are actively resolved through counter proposals.  A deliberating member
+disapproving a proposal bears a responsibility for finding alternatives,
+proposing ideas or code, or explaining the rationale for the status quo.
 
 To learn what consensus decision making means and understand its finer
 details, you are encouraged to read
-<https://www.seedsforchange.org.uk/consensus>.
+https://www.seedsforchange.org.uk/consensus .
 
-## Merging the outcome
+## Merging Final RFCs
 
-Once a consensus is made, a committer should do the following to merge the
-RFC:
+Whether it is accepted or withdrawn, a committer merges the final RFC
+following these steps:
 
-1.  Fill in the remaining metadata in the RFC header, including links
-    for the original submission.
-2.  Commit everything.
-3.  Announce the establishment of the RFC to all.
+1. filling in the remaining metadata in the RFC headers (changing the
+   `status` to `accepted` or `withdrawn`; adding the URL of the
+   discussion in the `discussion` header; updating the `date` header; if
+   previously-accepted RFCs are deprecated by this new RFC, change the
+   `status` header accordingly);
+2. committing everything;
+3. announcing the publication of the RFC.
 
-## Template of RFC
+All the RFCs are dual-licensed under the [Creative Commons
+Attribution-ShareAlike
+4.0](https://creativecommons.org/licenses/by-sa/4.0/) license and the
+[GNU Free Documentation License 1.3, with no Invariant Sections, no
+Front-Cover Texts, and no Back-Cover
+Texts](https://www.gnu.org/licenses/fdl-1.3.html).
 
-The structure of the RFC is captured by the template; see the file
-rfc/0000-template.md.  Please use Markdown as markup language.
+## RFC Template
 
-## The Cost Of Reverting
+The expected structure of RFCs is captured by the template in the file
+`0000-template.md`, written in English with Markdown ornaments.
 
-The RFC process can be refined by further RFCs.
+## Cost of Reverting
+
+The RFC process described in this documented can be amended by
+subsequent RFCs.
 
 ## Drawbacks
 
@@ -244,14 +224,15 @@ There is a risk that the additional process will hinder contribution more than
 it would help.  We should stay alert that the process is only a way to help
 contribution, not an end in itself.
 
-Of course, group decision-making processes are difficult to manage.
+Discussions could easily have a low signal-to-noise ratio.  We will
+collectively pay attention to over- and under-representation of voices
+and notably avoid repeating arguments, avoid using exclusionary jargon,
+and solicit opinions of those who remained silent.
 
-The ease of commenting may bring a slightly diminished signal-to-noise ratio
-in collected feedback, particularly on easily bike-shedded topics.
+## Open Issues
 
-## Open questions
-
-There are still questions regarding the desired scope of the process.  While
-we want to ensure that changes which affect the users are well-considered, we
-certainly don’t want the process to become unduly burdensome. This is a
-careful balance which will require care to maintain moving forward.
+There are still questions regarding the desired scope of the process.
+While we want to ensure that technical changes that affect users are
+well-considered, we certainly don’t want the process to become unduly
+burdensome.  This is a careful balance which will require care to
+maintain moving forward.
