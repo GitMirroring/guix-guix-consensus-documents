@@ -1,0 +1,13 @@
+Guix Requests for Comments
+==========================
+
+This repository will host Guix Requests for Comments (RFCs).
+
+Each RFC is a starts out as a proposal for important changes, technical
+or not, with implications for the Guix community as a whole, that is
+submitted for discussion and deliberation.  Each RFC is eventually
+withdrawn or accepted; in the latter case, the community consents to its
+implementation.
+
+The process is currently being discussed at
+<https://issues.guix.gnu.org/74736>.
