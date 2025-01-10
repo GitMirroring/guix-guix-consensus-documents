@@ -1,17 +1,17 @@
-title: Guix Common Document Process
+title: Guix Consensus Document Process
 id: 001
 status: submitted
 discussion: https://issues.guix.gnu.org/74736
 authors: Simon Tournier, Noé Lopez, Ludovic Courtès
-sponsor: ?
-submitted: 2024-12-08
+sponsors: pukkamustard, Ricardo Wurmus
+date-submitted: 2024-12-12
 date: 2025-01-15
 SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-only
 ---
 
 # Summary
 
-This document describes the _Guix Common Document_ (GCD) process of the
+This document describes the _Guix Consensus Document_ (GCD) process of the
 Guix project.  The GCD process is intended to provide a consistent and
 structured way to propose, discuss, and decide on major changes
 affecting the project.  It aims to draw attention of community members
@@ -58,7 +58,7 @@ The GCD process applies only to “significant” changes, which include:
 Someone submitting a patch for any such change may be asked to submit an
 GCD first.
 
-Most day-to-day contributions do *not* require an GCD; examples include:
+Most day-to-day contributions do *not* require a GCD; examples include:
 
 - adding or updating packages, removing outdated packages;
 - fixing security issues and bugs in a way that does not change
@@ -72,9 +72,10 @@ by the manual in its “Contributing” chapter.
 
 ## How the Process Works
 
-1. Clone https://git.savannah.gnu.org/git/guix/guix-common-document.git #TODO:
+1. Clone
+   https://git.savannah.gnu.org/git/guix/guix-consensus-documents.git .
 2. Copy `000-template.md` to `XYZ-short-name.md` where `short-name`
-   is a short descriptive name long and `XYZ` is the sequence number.
+   is a short descriptive name and `XYZ` is the sequence number.
 3. Write your GCD following the template’s structure.  The GCD must not
    be prospective; it must formalize an idea and sketch a plan to
    implement it, even if not all details are known.  If it intends to
@@ -89,58 +90,62 @@ the author(s).  See “Submission Period” below.
 
 Submitted GCD is announced at `info-guix@gnu.org`.
 
-## Sponsors
+## Roles
 
-A sponsor is a contributor sufficiently familiar with the project’s
-practices, hence it is recommended, but not mandatory, to be a team
-member.  Sponsors do not have to agree with all the points of the GCD
-but should generally be satisfied that the proposed additions are a good
-thing for the community.
+  - An *author* is the person or one of the persons submitting the RFC.
+    Authors bear the responsibility to carry out the process to its
+    conclusion.
 
-Sponsors help the author(s) by participating in discussions, amending
-the document as it is being discussed, and acting as timekeepers.
+  - A *sponsor* is a contributor who, during the submission period (see
+    below), informs the author(s) that they would like to support the
+    RFC by participating in discussions, providing constructive comments
+    to help the author(s), soliciting opinions, and acting as
+    timekeepers.
 
-As sponsor, please make sure that all have the time and space for
-expressing their comments.  The GCD is about significant changes, thus
-more opinions is better than less.
+    Sponsors should be contributors who consider being sufficiently
+    familiar with the project’s practices; hence it is recommended, but
+    not mandatory, to be a team member.
+
+  - A *team member* is the member of a team, as defined by the Guix
+    project in the manual.  Currently, the list of teams and their
+    members is maintained in the file `etc/teams.scm` in the Guix
+    repository.
 
 ## Timeline
 
-The lifetime of an GCD is structured into the following recommended
-periods:
+A GCD must follow the process illustrated by the diagram below,
+consisting of several *periods*.
 
-![diagram.svg](Diagram of the GCD process.)
 
-```dot
-digraph "GCD Timeline" {
-    submission  [label=<Submission Period<br />up to 7 days>]
-    discussion  [label=<Discussion Period<br />30–60 days>]
-    deliberation[label=<Deliberation Period<br />14 days>]
-    withdrawn   [label=Withdrawn, shape=rectangle]
-    accepted    [label=Accepted, shape=rectangle]
-    
-    submission -> discussion
-    submission -> withdrawn
-    discussion -> deliberation
-    deliberation -> withdrawn
-    deliberation -> accepted
-    
-    withdrawn -> submission [label="New version"]
-    
-    discussion -> withdrawn
-}
+```
+                         +-----------+
+          +- - - - - - ->| Withdrawn |<----------------------+
+          :              +-----------+                       |
+          :                    ^                             |
+          :                    :                             |
++--------------------+   +---------------------+   +---------------------+
+| Submission Period	 |   |  Discussion Period  |   | Deliberation Period |
+|  (up to 7 days)    |-->|   (30–60 days)      |-->|     (14 days)		 |
++--------------------+   +---------------------+   +---------------------+
+                                                             |
+                                                             |
+                                                             V
+                                                       +----------+
+                                                       | Accepted |
+                                                       +----------+
 ```
 
-The subsections below detail the various stages and their duration.
+The subsections below detail the various periods and their duration.
 
 ### Submission Period (up to 7 days)
 
-Anyone can author and submit an GCD as a regular patch and look for
-sponsor (see below). The GCD is *submitted* once one or more people
-publicly reply “I sponsor” and volunteers to be sponsors; the next
-step is the *discussion period*.
+Anyone can author and submit a GCD as a regular patch and look for
+sponsors (see below).  The GCD is *submitted* once one or more people
+have volunteered to be sponsors by publicly replying “I sponsor”; it is
+canceled if no sponsor could be found during that period.  The next step
+is the *discussion period*.
 
-Author(s) may withdraw their GCD at any time; they can resubmit it again
+Authors may withdraw their GCD at any time; they can resubmit it again
 later, possibly under a new GCD number.
 
 ### Discussion Period (at least 30 days, up to 60 days)
@@ -148,13 +153,14 @@ later, possibly under a new GCD number.
 Once submitted, the GCD is publicly discussed; authors are encouraged to
 publish updated versions incorporating feedback during the discussion.
 
-Once the discussion settles, at the latest after 60 days, the author(s)
-publish a final version, leading to the *deliberation period*.
+When deemed appropriate, between 30 days and 60 days after the start
+of the discussion period, the author(s) may publish a final version and
+announce the start of the *deliberation period*.
 
 ### Deliberation Period (14 days)
 
-All members of any team of the Guix project can participate in
-deliberation and are encouraged to do so.
+All team members can participate in deliberation and are encouraged to
+do so.
 
 Once the final version is published, team members have 14 days to send
 one of the following replies on the patch-tracking entry of the GCD:
@@ -163,9 +169,8 @@ one of the following replies on the patch-tracking entry of the GCD:
 - “I accept”, meaning that one consents to the implementation of the
   proposal;
 - “I disapprove”, meaning that one opposes the implementation of the
-  proposal.  A team member sending this reply must have actively
-  cooperated with for discussing the RFC during the discussion period.
-  See “Decision Making”.
+  proposal.  A team member sending this reply should have made
+  constructive comments during the discussion period.
 
 The GCD is *accepted* if (1) at least 25% of all team members send a
 reply, and (2) no one disapproves.  In other cases, the GCD is
@@ -174,7 +179,7 @@ reply, and (2) no one disapproves.  In other cases, the GCD is
 Deliberation aims at consolidating consensus; see “Decision Making”
 below.
 
-Anyone who is a team member is a deliberating member and is asked
+Anyone who is a team member is a deliberating member and is encouraged
 to contribute to the deliberation.  Team members are defined by the
 file etc/teams.scm (see “Teams” in the manual).
 
@@ -219,7 +224,8 @@ Attribution-ShareAlike
 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license and the
 [GNU Free Documentation License 1.3, with no Invariant Sections, no
 Front-Cover Texts, and no Back-Cover
-Texts](https://www.gnu.org/licenses/fdl-1.3.html).
+Texts](https://www.gnu.org/licenses/fdl-1.3.html) or (at your option)
+any later version.
 
 ## GCD Template
 
@@ -228,8 +234,8 @@ The expected structure of GCDs is captured by the template in the file
 
 ## Cost of Reverting
 
-The GCD process described in this documented can be amended by
-subsequent GCDs.
+The GCD process described in this document can be amended by subsequent
+GCDs.
 
 ## Drawbacks
 
