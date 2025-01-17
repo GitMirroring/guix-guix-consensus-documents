@@ -70,25 +70,26 @@ Most day-to-day contributions do *not* require a GCD; examples include:
 These day-to-day contributions remain governed by the process described
 by the manual in its “Contributing” chapter.
 
-## How the Process Works
+# How the Process Works
+
+## Getting Started
 
 1. Clone
    https://git.savannah.gnu.org/git/guix/guix-consensus-documents.git
 2. Copy `000-template.md` to `XYZ-short-name.md` where `short-name`
    is a short descriptive name and `XYZ` is the sequence number.
-3. Write your GCD following the template’s structure.  The GCD must not
-   be prospective; it must formalize an idea and sketch a plan to
-   implement it, even if not all details are known.  If it intends to
+3. Write your GCD following the template’s structure.  The GCD must
+   describe a concrete idea and sketch a plan to implement it, even
+   if not all details are known; the GCD must not be a brainstorming
+   session or a vague idea but a concrete proposal.  If it intends to
    deprecate a previously-accepted GCD, it must explicitly say so.
 4. Submit the GCD as a patch to `guix-patches@gnu.org`.
 5. Announce your GCD at `guix-devel@gnu.org` and look for *sponsors*:
    one or more people who will support the GCD and participate in
    discussions by your side (see below).
 
-The GCD is *submitted* once it has at least one sponsor in addition to
-the author(s).  See “Submission Period” below.
-
-Submitted GCD is announced at `info-guix@gnu.org`.
+The GCD is now in “draft” state and will be *submitted* once it has at least
+one sponsor in addition to the author(s).  See “Submission Period” below.
 
 ## Roles
 
@@ -116,6 +117,16 @@ Submitted GCD is announced at `info-guix@gnu.org`.
     translation, reviewing, etc. and more broadly any person feeling part
     of the Guix community.
 
+## Channels of Communication
+
+ - The *draft* is sent to `guix-devel@gnu.org`.
+
+ - Once *submitted*, the GCD is announced to `info-guix@gnu.org` and discussed
+   using the assigned issue number.
+
+ - The *final* document is published to `info-guix@gnu.org` and the
+   deliberating replies are sent to the assigned issue number.
+
 ## Timeline
 
 A GCD must follow the process illustrated by the diagram below,
@@ -123,13 +134,14 @@ consisting of several *periods*.
 
 
 ```
+       draft                    submitted                   final
 +--------------------+    +---------------------+   +---------------------+
 | Submission Period  |    |  Discussion Period  |   | Deliberation Period |
 |  (up to 7 days)    |-X->|   (30–60 days)      |-->|     (14 days)	      |
 +--------------------+ :  +---------------------+   +---------------------+
           :            :           :                         |
           :            v           :                         |
-          :         declined       v                         |
+          :         canceled       v                         |
           :                  o-----------o                   |
           +- - - - - - - - ->| Withdrawn |<----------------- X
                              o-----------o                   |
@@ -143,14 +155,14 @@ The subsections below detail the various periods and their duration.
 
 ### Submission Period (up to 7 days)
 
-Anyone can author and submit a GCD as a regular patch and look for
-sponsors (see below).  The GCD is *submitted* once one or more people
+Anyone can author and propose a GCD as a regular patch and look for
+sponsors (see “Roles”).  The GCD is *submitted* once one or more people
 have volunteered to be sponsors by publicly replying “I sponsor”; it is
-canceled if no sponsor could be found during that period.  The next step
+*canceled* if no sponsor could be found during that period.  The next step
 is the *discussion period*.
 
 Authors may withdraw their GCD at any time; they can resubmit it again
-later, possibly under a new GCD number.
+later (under a new GCD number).
 
 ### Discussion Period (at least 30 days, up to 60 days)
 
@@ -164,13 +176,18 @@ When deemed appropriate, between 30 days and 60 days after the start
 of the discussion period, the author(s) may publish a final version and
 announce the start of the *deliberation period*.
 
+If after 60 days, a final version is not yet published, then a grace period
+f 14 days is granted.  Finally the GCD is considered as *stale* and the last
+update is picked for the final version.
+
 ### Deliberation Period (14 days)
 
 Deliberation aims at consolidating consensus; see “Decision Making”
 below.
 
-Anyone who is a team member is a deliberating member and is encouraged
-to contribute to the deliberation.
+The *deliberation period* starts when the authors publish a final version of
+the GCD at `info-guix@gnu.org`.  Anyone who is a team member is a
+deliberating member and is encouraged to contribute to the deliberation.
 
 Once the final version is published, team members have 14 days to send
 one of the following replies on the patch-tracking entry of the GCD:
@@ -182,9 +199,9 @@ one of the following replies on the patch-tracking entry of the GCD:
   proposal.  A team member sending this reply should have made
   constructive comments during the discussion period.
 
-The GCD is *accepted* if (1) at least 25% of all team members send a
-reply, and (2) no one disapproves.  In other cases, the GCD is
-*withdrawn*.
+The GCD is *accepted* if (1) at least 25% of all team members–as of
+the start of the “Deliberation Period”–send a reply, and (2) no one
+disapproves.  In other cases, the GCD is *withdrawn*.
 
 GCD acceptance is not a rubber stamp; in particular, it does not mean
 the proposal will effectively be implemented, but it does mean that all
@@ -209,10 +226,10 @@ To learn what consensus decision making means and understand its finer
 details, you are encouraged to read
 <https://www.seedsforchange.org.uk/consensus>.
 
-## Merging Final GCDs
+## Merging GCD
 
-Whether it is accepted or withdrawn, a committer merges the final GCD
-following these steps:
+Whether it is accepted or withdrawn, a person who has commit permission
+to the GCD repository merges the GCD following these steps:
 
 1. filling in the remaining metadata in the GCD headers (changing the
    `status` to `accepted` or `withdrawn`; adding the URL of the
