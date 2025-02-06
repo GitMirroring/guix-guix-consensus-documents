@@ -1,6 +1,6 @@
 title: Guix Consensus Document Process
 id: 001
-status: submitted
+status: accepted
 discussion: https://issues.guix.gnu.org/74736
 authors: Simon Tournier, Noé Lopez, Ludovic Courtès
 sponsors: pukkamustard, Ricardo Wurmus
