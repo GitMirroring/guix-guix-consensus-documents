@@ -1,12 +1,115 @@
-Guix Requests for Comments
-==========================
+Guix Consensus Document
+=======================
 
-This repository will host Guix Requests for Comments (RFCs).
+This repository hosts Guix Consensus Document (GCDs).
 
-Each RFC starts out as a proposal for important changes, technical or
+Each GCD starts out as a proposal for important changes, technical or
 not, that is submitted for discussion and deliberation.  It is
 eventually withdrawn or accepted; in the latter case, the community
 consents to its implementation.
 
-The process is currently being discussed at
-<https://issues.guix.gnu.org/74736>.
+For the details on the process itself, see the file `001-gcd-process.md`.
+
+# Submission details
+
+## Sending the proposal
+
+This current Git repository is hosted on Savannah under Guix umbrella
+(https://savannah.gnu.org/projects/guix/).  The first step (1) is to clone
+this Git repository:
+
+    git clone https://git.savannah.gnu.org/git/guix/guix-consensus-documents.git
+
+(2) Copy `000-template.md` to `XYZ-short-name.md`
+    where `short-name` is a short descriptive name
+    and `XYZ` is the sequence number.
+
+(3) Write your GCD. \o/
+
+(4) Create a branch named `wip-<short-name>`
+    where `<short-name>` is a short descriptive name .
+
+    git checkout -b wip-<short-name> main
+
+The section “Getting Started” of the GCD process (`001-gcd-process`) says
+(point 4.):
+
+    Submit the GCD as a patch to `guix-patches@gnu.org`.
+
+And this remains: it creates the discussion thread.  The first place to
+discuss is this discussion thread; currently a Debbugs issue number.
+
+The Author chooses to send the GCD proposal as a regular file or as a patch.
+
+Considering the experience of the very first GCD (`001-gcd-process`), here we
+propose a simple workflow to manage the different revisions under the volume
+of the discussion.
+
+Once the GCD is *submitted*, i.e., people commit to act as Sponsor, the GCD
+will go to the end of the process and it will be in the status, either
+`accepted` or `withdrawn`.  Therefore, we propose to track the changes and the
+revisions directly with the dedicated branch.
+
+However, only the people with writing permissions are allowed to push changes
+there.  And because anyone can 'submit' or 'sponsor' a GCD proposal, it leads
+to four situations:
+
+### (5.a) Author and Sponsor have both writing permissions
+
+No big deal, just push to the dedicated branch on Savannah!
+
+### (5.b) Author has writing permissions, not Sponsor
+
+No big deal, Author pushes to the dedicated branch on Savannah.  If the Author
+disappears, the Sponsor applies (5.d), replacing the Author until the end of
+the process.
+
+### (5.c) Author does not have writing permissions, Sponsor does
+
+Author and Sponsor convey then Sponsor pushes to the dedicated branch on
+Savannah on the behalf of Author.
+
+### (5.d) Author and Sponsor does not have both writing permissions
+
+Author pushes to their own.  We recommend https://codeberg.org (Forgejo
+instance).  Then the Author sends this location to the discussion thread.
+
+For example, about the initial GCD, it would read:
+
+    git fetch -u https://codeberg.org/zimoun/guix-consensus-documents wip-gcd-process:wip-gcd-process
+    git checkout wip-gcd-process
+
+Note that once the process ends, this branch will be fast-forward merged to
+this Savannah repository hosting Guix Consensus Document (GCDs).  Author and
+Sponsor should not forget to explicitly ask this very last step.
+
+## Keep the discussion on rail
+
+When discussing, the proposal will be updated and several revisions of the
+document will be around.  For easing the follow up by others,
+
+ 1. For each new revision, start a different thread under the same main discussion thread;
+ 2. Mention the revision number in the email subject of the discussion;
+ 3. Do not refrain to adjust the email subject when commenting on a specific point.
+
+## Updating the revision
+
+For the situations (5.a), (5.b) and (5.c), all is directly pushed to dedicated
+branch of this Savannah Git repository hosting the GCDs.
+
+For the situation (5.d), Author pushes their revision to their own.
+
+In all the cases, the new revision is announced to the discussion thread.
+It’s up to the Author to use tag.  It’s highly encouraged to mention for each
+new announce the commit hash identifying this very new revision.
+
+It might be useful to list the notable changes in the commit message between
+two new revisions.
+
+When announcing a new revision to the discussion thread, please provide this
+commit message.  It’s recommended to attach the Git diff file to each new
+announce.
+
+Last, but not least, the aim is to collaborate, keep the fun, discuss and
+cross the final line.  Somehow, less “bureaucracy“ implies more
+“self-discipline”.
