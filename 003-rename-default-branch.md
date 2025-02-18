@@ -1,11 +1,11 @@
-title: A better name for the default branch
+title: Rename the default branch
 id: 003
 status: submitted
 discussion: https://issues.guix.gnu.org/76407
 authors: Liliana Marie Prikler
 sponsors: Simon Tournier, Ian Eure, Vagrant Cascadian, Ludovic Courtès
 date: 2025-02-18
-SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-only
+SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-or-later
 ---
 
 # Summary
