@@ -102,6 +102,17 @@ that won't work when you run a script using a relative file name and its
 current working directory changed before we figure out the script file name.
 
 
+## Set search paths with configuration files from search-paths.d
+
+Finally, when the program want to build a search path from an
+environment variable, we patch the code to search its `search-paths.d`
+first, the result search path value will include both the content of
+the search path configuration file and the environment variable.  This
+usually happens in C/C++ libraries like GLib, GTK and Qt with a
+`getenv` call, we need patch these `getenv` calls for each search path
+we care.
+
+
 ## Implementation plan
 
 A WIP implementation can be found in <https://issues.guix.gnu.org/75688>.
@@ -115,7 +126,7 @@ A WIP implementation can be found in <https://issues.guix.gnu.org/75688>.
 - Patch Python to set `GUIX_INTERPRETER_FILE` and `GUIX_MAIN_SCRIPT_FILE`.
 - Patch Qt to use `g_guix_build_search_path_dirs` for `GUIX_XDG_DATA_DIRS`,
   `GUIX_XDG_CONFIG_DIRS`, `GUIX_QT_PLUGIN_PATH`, `GUIX_QML_IMPORT_PATH`,
-  `GUIX_QML2_IMPORT_PATH`, `GUIX_QTWEBENGINEPROCESS_PATH`.
+  `GUIX_QML2_IMPORT_PATH`.
 - Modify `glib-or-gtk-build-system` to get rid of `wrap-program`.
 - Modify `qt-build-system` to get rid of `wrap-program`.
 
