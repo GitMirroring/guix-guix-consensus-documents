@@ -389,7 +389,8 @@ process](https://guix.gnu.org/manual/devel/en/html_node/Managing-Patches-and-Bra
 
 Note that since Guix requires signed commits by people listed in
 `.guix-authorizations`, we will *not* be able to click the “Merge”
-button nor to enable auto-merge on build success.
+button nor to enable auto-merge on build success.  We will disable it to
+avoid mistakes.
 
 If and when the project migrates, we will incrementally adjust our
 workflow to ensure it scales better.
