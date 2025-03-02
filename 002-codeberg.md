@@ -57,7 +57,7 @@ complexity*:
 	that is subscribed to the `guix-patches` mailing list, coupled with
 	its own [parsing of incoming
 	email](https://git.savannah.gnu.org/gitweb/?p=guix/data-service.git;a=blob;f=guix-data-service/branch-updated-emails.scm;h=aeb1570dfda725864a77780d0541f26c090b0e55;hb=c886685e9284da4bbed9377f70dd70da9e7ca29f);
-  - the project added a commit hook to create add unique `Change-Id`
+  - the project added a commit hook to add unique `Change-Id`
 	headers in commit messages in an attempt to correlate commits in the
 	repository with messages send to `guix-patches`; none of the
 	existing tools takes advantage of it though, and it is up to
@@ -145,7 +145,7 @@ like Guix.
 Migration should preserve rights and privileges regarding access to the
 repositories.  To that end, we propose the following rules:
 
-  - Committers to several of the repositories listed above and [Savannah
+  - Committers to several of the repositories listed below and [Savannah
 	“group admins”](https://savannah.gnu.org/projects/guix) can request
 	membership in the [“Owners”
 	team](https://docs.codeberg.org/collaborating/create-organization/#teams)
