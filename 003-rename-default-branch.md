@@ -107,9 +107,8 @@ acceptance of this GCD at the earliest, and 30 days at the latest.
 On that day, the main development branch would become "main".
 A commit would reflect that by updating:
 
-  1. the `branch` field in `.guix-channel`;
-  2. the `branch` field of `%default-guix-channel` in `(guix channels)`;
-  3. any other reference to the "master" branch of the Guix repository
+  1. the `branch` field of `%default-guix-channel` in `(guix channels)`;
+  2. any other reference to the "master" branch of the Guix repository
      that may appear in the repository (in particular the Manual Updates
      above).
 
