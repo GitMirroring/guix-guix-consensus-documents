@@ -131,6 +131,22 @@ immediately, the old branch shall not be deleted until
    this GCD has been accepted, AND
 2. two or more Guix releases have been made in the meantime.
 
+## On other channels
+
+In a separate commit, the default `branch` field of the <channel> record
+type shall be updated as well.  The new default value depends on whether
+[https://issues.guix.gnu.org/49252](HEAD may be used freely) or not.
+If HEAD can be used, it shall be used so as to not force other channels
+into any particular naming scheme.  Assuming this change is transparent,
+no further action need to be taken; but a blog post and/or cookbook
+entry could be written for those enthusiastic about it.
+
+If HEAD can not be used freely by the flag day, a news entry needs to
+explain that the default has changed from "master" to "main"; as well as
+point out how to keep one's channel working after this change.  This
+change should ideally also be communicated in advance, so that smaller
+channels are given ample time to adapt.
+
 ## Continuous Integration
 
 The jobset for the `master` branch would be removed and a jobset for the
