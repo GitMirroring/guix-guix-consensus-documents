@@ -163,13 +163,13 @@ an adoption at the same time as GCD 002 ‘Migrating repositories, issues,
 and patches to Codeberg’ is desirable; however, both documents may be
 accepted regardless of the other.
 
-The repository update path in this GCD is only valid as long as it is
-simultaneously upheld by other, similar GCDs.  Again GCD 002 ‘Migrating
-repositories, issues, and patches to Codeberg’ needs to be considered as
-a possibly simultaneous change.  For the sake of clarity, the promises
-made in the repository update path w.r.t. the availability of the old
-branch shall not exceed those of any other accepted GCD and instead
-be updated to match.
+The repository update path in this GCD assumes that it is simultaneously
+upheld by other, similar GCDs.  Again GCD 002 ‘Migrating repositories,
+issues, and patches to Codeberg’ needs to be considered as a possibly
+simultaneous change.  For the sake of clarity, the promises made in the
+repository update path w.r.t. the availability of the old branch shall
+not exceed those of any other accepted GCD and instead be updated to
+match.
 
 ## Cost of Reverting
 
