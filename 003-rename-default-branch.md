@@ -160,7 +160,8 @@ ways that will disrupt their workflow for some amount of time as they
 reconfigure their local checkouts to point at the new branch, it should
 best be adopted as the same time as other, similar changes.  In particular,
 an adoption at the same time as GCD 002 ‘Migrating repositories, issues,
-and patches to Codeberg’ is desirable.
+and patches to Codeberg’ is desirable; however, both documents may be
+accepted regardless of the other.
 
 The repository update path in this GCD is only valid as long as it is
 simultaneously upheld by other, similar GCDs.  Again GCD 002 ‘Migrating
