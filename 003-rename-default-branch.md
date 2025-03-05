@@ -113,22 +113,23 @@ A commit would reflect that by updating:
      above).
 
 Following this commit, an entry in `etc/news.scm` would explain the
-migration.  The `master` branch would then point at the commit of said
-news entry, and would need to be updated only after said news are
-translated into another language.  The `master` branch may keep following
-the `main` branch for a grace period of 30 days anyways.
+migration.  The "master" branch would then point at the commit of said
+news entry and will be kept reasoably up-to-date with the "main"
+branch for a period of 1 year.  This may be achieved for example by
+using `git symbolic-ref` or a daily cron job.
 
-Even after the `master` branch no longer syncs up to main, it may be
-important to still have it pointing at some commit.  Old installation
-media, handcrafted `channels.scm`, external documentation and scripts
-may all still be referring to the `master` branch even long after the
-rename (see also Cost of Reverting below).  To ensure that these do
-not fail immediately, the old branch shall not be deleted until
+After this year has elapsed, the "master" branch will be allowed to lag
+further behind "main"; it may even be frozen to a particular commit.
+Still, even after it stops syncing up to main, it may be important to
+keep the branch itself.  Old installation media, handcrafted
+`channels.scm`, external documentation and scripts may all still be
+referring to the `master` branch even long after the rename
+(see also Cost of Reverting below).  To ensure that these do not fail
+immediately, the old branch shall not be deleted until
 
-1. at least one year has passed since this GCD has been accepted, AND
-2. enough Guix releases have been made in the meantime, meaning
-   a. at least one major release, OR
-   b. at least three minor releases.
+1. at least one more year (i.e. the second year) has passed since
+   this GCD has been accepted, AND
+2. two or more Guix releases have been made in the meantime.
 
 ## Continuous Integration
 
