@@ -17,7 +17,7 @@ labor-intensive infrastructure, and lack of automation.  All these lead
 to an experience that contributors often find frustrating and hinders
 quality assurance efforts.  We propose to address these limitations by
 migrating repositories, issue tracking, and patch tracking to Codeberg,
-a “modern” forge hosted by a non-profit.
+an integrated forge with a Web interface that is hosted by a non-profit.
 
 # Motivation
 
