@@ -245,19 +245,26 @@ tools, would be a lossy process due to the fundamental mismatch between
 plain text email threads and Forgejo issues and pull requests, and would
 bring little in return.
 
-Our proposal is the following:
+We propose a gradual migration process, where both systems would be used
+simultaneously for several months:
 
   - https://issues.guix.gnu.org will remain up and running for at least
 	**two years** following acceptance of this GCD.  Note that once
 	issues.guix.gnu.org is down, issues will remain visible at
 	https://bugs.gnu.org and email archives will remain visible at
 	https://mail.gnu.org.
-  - Within **30 days** after acceptance of this GCD, mailing list
-	administrators will set up the `bug-guix` and `guix-patches` mailing
-	lists in “Emergency Moderation” mode in the Mailman
-	interface—meaning that messages will not get through anymore.  It
-	will still be possible to interact on individual issues via
-	`NNN@debbugs.gnu.org`.
+  - Until **December 31st, 2025**, bug reports will be accepted both by
+    email (`bug-guix` and `guix-patches`) and on Codeberg (issues and
+    pull requests); documentation will encourage people to choose
+    Codeberg, but contributors will keep paying attention to both
+    systems.
+  - Soon after **January 1st, 2026**, mailing list administrators will
+    set up the `bug-guix` and `guix-patches` mailing lists in “Emergency
+    Moderation” mode in the Mailman interface—meaning that messages to
+    open *new* issues will not get through anymore.
+  - Interaction on individual issues that were opened via Debbugs before
+    this deadline may continue on Debbugs for as long as needed, *via*
+    `NNN@debbugs.gnu.org`.
   - The switchover will be advertised before it takes place with a post
 	to `info-guix@gnu.org`, to `guix-devel@gnu.org`, as well as through
 	a blog post.
