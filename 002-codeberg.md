@@ -151,7 +151,7 @@ repositories.  To that end, we propose the following rules:
 	team](https://docs.codeberg.org/collaborating/create-organization/#teams)
 	of the [Guix *organization*](https://codeberg.org/guix).  As of this
 	writing, only three people are members.
-  - Anyone listed the `.guix-authorizations` file of Guix can request
+  - Anyone listed in the `.guix-authorizations` file of Guix can request
 	membership of the https://codeberg.org/guix/guix once it is created.
   - Committers to one of the other repositories can request membership
 	of that repository.
