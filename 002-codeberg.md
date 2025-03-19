@@ -211,8 +211,19 @@ migrate all these repositories to https://codeberg.org/guix.
 For Guix itself, we would decide on a **flag day** 14 days after
 acceptance of this GCD at the earliest, and 30 days at the latest.  On
 that day, the official URL of the Guix repository would become
-https://codeberg.org/guix/guix.git.  A commit would reflect that by
-updating:
+https://codeberg.org/guix/guix.git (this flag day is *only* about the
+canonical repository; see the next section for bug reports and patch
+tracking.)
+
+After this switch, committers will have to push exclusively to
+https://codeberg.org/guix/guix.git.
+The Savannah `guix.git` repository will become a mirror of the one at
+Codeberg, with a script periodically updating it for **at least one
+year** after the switch, as a way to ease migration to the new
+repository for users.  Other repositories would be deleted from Savannah
+once migrated, to avoid confusion.
+
+A commit will reflect the change of Guix’s repository URL by updating:
 
   1. the `url` field in `.guix-channel`;
   2. the `%default-channel-url` variable in `(guix channels)`;
@@ -230,12 +241,6 @@ Following this commit, an entry in `etc/news.scm` would explain the
 migration.  See [this entry in
 Guix-Science](https://codeberg.org/guix-science/guix-science/commit/fd1b2dacd8d37c9d1939f9dc5a5b74256171ccbd)
 for an example.
-
-The Savannah `guix.git` repository would become a mirror of the one at
-Codeberg, with a script periodically updating it for **at least one
-year** after the switch, as a way to ease migration to the new
-repository for users.  Other repositories would be deleted from Savannah
-once migrated, to avoid confusion.
 
 ## Issue Tracker Migration Path
 
