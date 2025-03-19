@@ -143,16 +143,25 @@ like Guix.
 ## Rights and Privileges
 
 Migration should preserve rights and privileges regarding access to the
-repositories.  To that end, we propose the following rules:
+repositories.
 
-  - Committers to several of the repositories listed below and [Savannah
-	“group admins”](https://savannah.gnu.org/projects/guix) can request
+Currently, [committers in the “guix” group on
+Savannah](https://savannah.gnu.org/project/memberlist.php?group=guix)
+have write access to [all the repositories of that
+group](https://savannah.gnu.org/git/?group=guix).  Since Codeberg allows
+for per-repository rules, we propose the following rules to determine
+who can access each repository:
+
+  - Committers to *several* of the repositories as well as people marked
+	as [“group admins” on
+	Savannah](https://savannah.gnu.org/projects/guix) can request
 	membership in the [“Owners”
 	team](https://docs.codeberg.org/collaborating/create-organization/#teams)
 	of the [Guix *organization*](https://codeberg.org/guix).  As of this
 	writing, only three people are members.
   - Anyone listed in the `.guix-authorizations` file of Guix can request
-	membership of the https://codeberg.org/guix/guix once it is created.
+	membership of the https://codeberg.org/guix/guix repository once it
+	is created.
   - Committers to one of the other repositories can request membership
 	of that repository.
 
