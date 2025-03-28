@@ -258,7 +258,7 @@ simultaneously for several months:
 	issues.guix.gnu.org is down, issues will remain visible at
 	https://bugs.gnu.org and email archives will remain visible at
 	https://mail.gnu.org.
-  - Until **December 31st, 2025**, bug reports will be accepted both by
+  - Until **December 31st, 2025**, bug reports and patches will be accepted both by
     email (`bug-guix` and `guix-patches`) and on Codeberg (issues and
     pull requests); documentation will encourage people to choose
     Codeberg, but contributors will keep paying attention to both
@@ -268,7 +268,7 @@ simultaneously for several months:
     Moderation” mode in the Mailman interface—meaning that messages to
     open *new* issues will not get through anymore.
   - Interaction on individual issues that were opened via Debbugs before
-    this deadline may continue on Debbugs for as long as needed, *via*
+    this deadline will continue on Debbugs for as long as needed, *via*
     `NNN@debbugs.gnu.org`.
   - The switchover will be advertised before it takes place with a post
 	to `info-guix@gnu.org`, to `guix-devel@gnu.org`, as well as through
