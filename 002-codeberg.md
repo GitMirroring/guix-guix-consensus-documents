@@ -473,6 +473,10 @@ monitor resource consumption induced by Guix and discuss any issues
 encountered by either parties proactively, or by [joining
 it](https://join.codeberg.org/) as an active member with voting rights.
 
+Backup (for issues and discussions in particular) remains an open issue.
+We could set up a Forgejo instance for this purpose or find an existing
+one willing to mirror the project.
+
 The self-hosting option has its appeal for a project with the size and
 values of Guix—it is not uncommon for similar projects to do that, an
 example being the [Lix project](https://git.lix.systems/); there even
