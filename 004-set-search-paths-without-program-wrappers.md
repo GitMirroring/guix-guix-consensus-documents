@@ -1,11 +1,11 @@
 title: Set search paths without program wrappers
 id: 004
-status: submitted
+status: withdrawn
 discussion: https://issues.guix.gnu.org/76428
 authors: 宋文武 <iyzsong@envs.net>
 sponsors: Maxim Cournoyer <maxim.cournoyer@gmail.com>
 date-submitted: 2025-02-21
-date: 2025-02-21
+date: 2025-04-12
 SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-or-later
 ---
 
