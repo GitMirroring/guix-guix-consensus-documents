@@ -165,11 +165,11 @@ who can access each repository:
   - Committers to one of the other repositories can request membership
 	of that repository.
 
-In the future, we should extend the [“Commit
+The [“Commit
 Rights”](https://guix.gnu.org/manual/devel/en/html_node/Commit-Access.html)
-section of the manual to clarify the distinction between being a member
-of the organization and being a member of a specific repository, in a
-specific team.
+section of the manual will be extended to clarify the distinction
+between being a member of the organization and being a member of a
+specific repository, in a specific team.
 
 ## Repository Migration Path
 
@@ -238,7 +238,8 @@ this has been submitted.  The `%default-channel-url` variable would
 refer to `https://git.guix.gnu.org/guix.git`.
 
 Following this commit, an entry in `etc/news.scm` would explain the
-migration.  See [this entry in
+migration, accompanied by a blog post on
+<https://guix.gnu.org/en/blog/>.  See [this entry in
 Guix-Science](https://codeberg.org/guix-science/guix-science/commit/fd1b2dacd8d37c9d1939f9dc5a5b74256171ccbd)
 for an example.
 
@@ -267,6 +268,8 @@ simultaneously for several months:
     set up the `bug-guix` and `guix-patches` mailing lists in “Emergency
     Moderation” mode in the Mailman interface—meaning that messages to
     open *new* issues will not get through anymore.
+  - To better serve those for whom Codeberg is inaccessible,
+    occasionally patches sent by email to `guix-devel` will be accepted.
   - Interaction on individual issues that were opened via Debbugs before
     this deadline will continue on Debbugs for as long as needed, *via*
     `NNN@debbugs.gnu.org`.
@@ -410,8 +413,8 @@ process](https://guix.gnu.org/manual/devel/en/html_node/Managing-Patches-and-Bra
 
 Note that since Guix requires signed commits by people listed in
 `.guix-authorizations`, we will *not* be able to click the “Merge”
-button nor to enable auto-merge on build success.  We will disable it to
-avoid mistakes.
+button nor to enable auto-merge on build success.  We will disable it
+to avoid mistakes.  Manual merge is supported by Forgejo.
 
 If and when the project migrates, we will incrementally adjust our
 workflow to ensure it scales better.
