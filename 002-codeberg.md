@@ -304,7 +304,7 @@ does not support off-line access.  It can be set up with something like:
 ```lisp
 (with-eval-after-load 'fj
   (setq fj-host "https://codeberg.org")
-  (setq fj-user "civodul")
+  (setq fj-user "charlie")
   (setq fj-token
 		(funcall (plist-get
 		  (car
@@ -317,7 +317,7 @@ does not support off-line access.  It can be set up with something like:
 … and a line like this one to `~/.authinfo.gpg`:
 
 ```
-machine codeberg.org/api/v1 login civodul password TOKEN
+machine codeberg.org/api/v1 login charlie password TOKEN
 ```
 
 … where `TOKEN` is the [token obtained from
