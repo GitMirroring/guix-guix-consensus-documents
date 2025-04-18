@@ -385,6 +385,17 @@ references for open pull requests only (it assumes the remote is called
 `codeberg` and the project is `guix-science/guix-science`; adapt to your
 needs!).
 
+Last, one may similarly fetch the list of [closed pull
+requests](https://codeberg.org/api/v1/repos/guix-science/guix-science/pulls?state=closed),
+extract the number of a pull request of interest, and clean just this
+pull request with:
+
+```
+git update-ref -d refs/heads/pull/123/head
+```
+
+… where `123` is the pull request number.
+
 ## Teams
 
 All the teams currently defined in `etc/teams.scm` will be reified as
