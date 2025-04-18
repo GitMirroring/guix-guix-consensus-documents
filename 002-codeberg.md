@@ -344,7 +344,7 @@ git push origin HEAD:refs/for/main  \
   -o description='This updates the `hello` package."
 ```
 
-As a reviewer, it is possible to pull references of pending pull
+As a reviewer, it is possible to pull references of pull
 requests by adding something like this to `.git/config`:
 
 ```
@@ -355,6 +355,17 @@ requests by adding something like this to `.git/config`:
 
 Running `git fetch pulls` then retrieves references to branches
 corresponding to all the pull requests.
+
+In addition, one may fetch the list of [open pull requests as
+JSON](https://codeberg.org/api/v1/repos/guix-science/guix-science/pulls?state=open),
+extract the number of a pull request of interest, and retrieve just this
+pull request with:
+
+```
+git fetch -u origin pull/123/head:pull/123/head
+```
+
+… where `123` is the pull request number.
 
 ## Teams
 
