@@ -485,9 +485,10 @@ values of Guix—it is not uncommon for similar projects to do that, an
 example being the [Lix project](https://git.lix.systems/); there even
 exists a [preliminary Forgejo service for
 Guix](https://git.boiledscript.com/hako/Rosenthal/src/commit/7a6a28e872b3168f9b6513ccf797e247cd8a366d/rosenthal/services/web.scm#L32).
-However the author thinks that, as it stands, Guix system administrators
+However, at the moment, Guix system administrators
 have more than enough on their plate and are perhaps not up to the task
 of providing the availability guarantees we expect from such a service.
+Whether to self-host is something that could be revisited in the future.
 
 As of this writing, Forgejo integration in Cuirass is functional but
 partial (useful configuration options and hardening mechanisms are
