@@ -354,7 +354,7 @@ requests by adding something like this to `.git/config`:
 ```
 
 Running `git fetch pulls` then retrieves references to branches
-corresponding to all the pull requests.
+corresponding to _all_ the pull requests.
 
 In addition, one may fetch the list of [open pull requests as
 JSON](https://codeberg.org/api/v1/repos/guix-science/guix-science/pulls?state=open),
@@ -365,7 +365,25 @@ pull request with:
 git fetch -u origin pull/123/head:pull/123/head
 ```
 
-… where `123` is the pull request number.
+… where `123` is the pull request number.  The `.git/config` snippet
+below combines these to define an alias to fetch branches for open pull
+requests (it requires `wget` and `jq`):
+
+```
+[alias]
+	fetch-open-pull-requests="!for pr in								\
+	$(wget -qO - 'https://codeberg.org/api/v1/repos/guix-science/guix-science/pulls?state=open'	\
+	   | jq '.[] | .number');									\
+	do												\
+	  echo Fetching PR $pr...;									\
+	  git fetch -f -u codeberg pull/$pr/head:pull/$pr/head;						\
+	done"                              \
+```
+
+It allows you to run `git fetch-open-pull-requests` to retrieve
+references for open pull requests only (it assumes the remote is called
+`codeberg` and the project is `guix-science/guix-science`; adapt to your
+needs!).
 
 ## Teams
 
