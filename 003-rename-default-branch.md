@@ -81,8 +81,10 @@ of this section shall be the last paragraph of this section.
   of development happens on the branch; a fact that should hold for
   most, if not all branches.
 
-We choose “main” simply because it is currently the explicit initial
-branch for a git checkout as per `git-fetch` in `(guix build git)`.
+We choose “main” because it is currently the explicit initial
+branch for a git checkout as per `git-fetch` in `(guix build git)`
+as well as the default branch for a number of Guix-adjacent projects
+such as Shepherd.
 Another name could be chosen by any means that support achieving a
 consensus, e.g. comments on this GCD or a popular vote.
 
