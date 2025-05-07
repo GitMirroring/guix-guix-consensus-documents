@@ -1,11 +1,11 @@
 title: Migrating repositories, issues, and patches to Codeberg
 id: 002
-status: submitted
+status: accepted
 discussion: https://issues.guix.gnu.org/76503
 authors: Ludovic Courtès
 sponsors: Tobias Geerinckx-Rice, Ricardo Wurmus
 date-submitted: 2025-02-23
-date: 2025-02-23
+date: 2025-05-07
 SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-or-later
 ---
 
