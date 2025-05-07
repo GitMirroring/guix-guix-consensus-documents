@@ -1,10 +1,11 @@
 title: Rename the default branch
 id: 003
-status: submitted
+status: withdrawn
 discussion: https://issues.guix.gnu.org/76407
 authors: Liliana Marie Prikler
 sponsors: Simon Tournier, Ian Eure, Vagrant Cascadian, Ludovic Courtès
-date: 2025-02-18
+date-submitted: 2025-02-18
+date: 2025-05-04
 SPDX-License-Identifier: CC-BY-SA-4.0 OR GFDL-1.3-no-invariants-or-later
 ---
 
