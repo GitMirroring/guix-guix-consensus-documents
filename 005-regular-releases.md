@@ -1,7 +1,7 @@
 title: Regular and efficient releases
 id: 005
 status: draft
-discussion: https://issues.guix.gnu.org/<number assigned by issue tracker>
+discussion: https://issues.guix.gnu.org/78332
 authors: Steve George
 sponsors: Andreas Enge, Ludovic Courtès, Efraim Flashner
 date: <date when the discussion period starts>
