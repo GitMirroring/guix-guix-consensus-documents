@@ -1,0 +1,299 @@
+%rec: Member
+%key: Name
+%type: Id uuid
+%auto: Id
+#%mandatory: Vote Date
+%unique: Id Vote
+%sort: Name
+
+Id: f845c7c2-26d3-11f0-ab66-6f2eaa6c436d
+Name: Adam Faiz
+Type: Member
+
+Id: f845c7c3-26d3-11f0-ab66-6f2eaa6c436d
+Name: Andreas Enge
+Type: Member
+
+Id: f845c7c4-26d3-11f0-ab66-6f2eaa6c436d
+Name: André Batista
+Type: Member
+Vote: Support
+Date: 2025-04-23
+
+Id: f845c7c5-26d3-11f0-ab66-6f2eaa6c436d
+Name: Andrew Tropin
+Type: Member
+
+Id: f845c7c6-26d3-11f0-ab66-6f2eaa6c436d
+Name: Cayetano Santos
+Type: Member
+
+Id: f845c7c7-26d3-11f0-ab66-6f2eaa6c436d
+Name: Christopher Baines
+Type: Member
+Vote: Disapprove
+Date: 2025-04-21
+
+Id: f845c7c8-26d3-11f0-ab66-6f2eaa6c436d
+Name: Clément Lassieur
+Type: Member
+
+Id: f845c7c9-26d3-11f0-ab66-6f2eaa6c436d
+Name: Divya Ranjan Pattanaik
+Type: Member
+Vote: Disapprove
+Date: 2025-04-30
+
+Id: f845c7ca-26d3-11f0-ab66-6f2eaa6c436d
+Name: Efraim Flashner
+Type: Member
+Vote: Support
+Date: 2025-05-01
+
+Id: f845c7cb-26d3-11f0-ab66-6f2eaa6c436d
+Name: Ekaitz Zarraga
+Type: Member
+Vote: Disapprove
+Date: 2025-04-21
+
+Id: f845c7cc-26d3-11f0-ab66-6f2eaa6c436d
+Name: Eric Bavier
+Type: Member
+
+Id: f845c7cd-26d3-11f0-ab66-6f2eaa6c436d
+Name: Florian Pelz
+Type: Member
+Vote: Support
+Date: 2025-04-22
+
+Id: f845c7ce-26d3-11f0-ab66-6f2eaa6c436d
+Name: Gabriel Wicki
+Type: Member
+Vote: Accept
+Date: 2025-04-27
+
+Id: f845c7cf-26d3-11f0-ab66-6f2eaa6c436d
+Name: Greg Hogan
+Type: Member
+
+Id: f845c7d0-26d3-11f0-ab66-6f2eaa6c436d
+Name: Guillaume Le Vaillant
+Type: Member
+Vote: Accept
+Date: 2025-04-28
+
+Id: f845c7d1-26d3-11f0-ab66-6f2eaa6c436d
+Name: Hilton Chain
+Type: Member
+Vote: Accept
+Date: 2025-04-23
+
+Id: f845c7d2-26d3-11f0-ab66-6f2eaa6c436d
+Name: Ian Eure
+Type: Member
+Vote: Support
+Date: 2025-04-21
+
+Id: f845c7d3-26d3-11f0-ab66-6f2eaa6c436d
+Name: Janneke Nieuwenhuizen
+Type: Member
+Vote: Accept
+Date: 2025-04-27
+
+Id: f845c7d4-26d3-11f0-ab66-6f2eaa6c436d
+Name: Jelle Licht
+Type: Member
+
+Id: f845c7d5-26d3-11f0-ab66-6f2eaa6c436d
+Name: jgart
+Type: Member
+
+Id: f845c7d6-26d3-11f0-ab66-6f2eaa6c436d
+Name: Jonathan Brielmaier
+Type: Member
+Vote: Disapprove
+Date: 2025-04-29
+
+Id: f845c7d7-26d3-11f0-ab66-6f2eaa6c436d
+Name: Josselin Poiret
+Type: Member
+
+Id: f845c7d8-26d3-11f0-ab66-6f2eaa6c436d
+Name: Julien Lepiller
+Type: Member
+Vote: Accept
+Date: 2025-04-29
+
+Id: f845c7d9-26d3-11f0-ab66-6f2eaa6c436d
+Name: Katherine Cox-Buday
+Type: Member
+Vote: Support
+Date: 2025-05-01
+
+Id: f845c7da-26d3-11f0-ab66-6f2eaa6c436d
+Name: Lars-Dominik Braun
+Type: Member
+
+Id: f845c7db-26d3-11f0-ab66-6f2eaa6c436d
+Name: Laurent Gatto
+Type: Member
+Vote: Support
+Date: 2025-04-27
+
+Id: f845c7dc-26d3-11f0-ab66-6f2eaa6c436d
+Name: Leo Famulari
+Type: Member
+
+Id: f845c7dd-26d3-11f0-ab66-6f2eaa6c436d
+Name: Liliana Marie Prikler
+Type: Member
+
+Id: f845c7de-26d3-11f0-ab66-6f2eaa6c436d
+Name: Ludovic Courtès
+Type: Member
+Vote: Support
+Date: 2025-04-21
+
+Id: f845c7df-26d3-11f0-ab66-6f2eaa6c436d
+Name: Mark H Weaver
+Type: Member
+Vote: Accept
+Date: 2025-04-22
+
+Id: f845c7e0-26d3-11f0-ab66-6f2eaa6c436d
+Name: Mathieu Othacehe
+Type: Member
+
+Id: f845c7e1-26d3-11f0-ab66-6f2eaa6c436d
+Name: Maxim Cournoyer
+Type: Member
+Vote: Accept
+Date: 2025-04-24
+
+Id: f845c7e2-26d3-11f0-ab66-6f2eaa6c436d
+Name: Munyoki Kilyungi
+Type: Member
+Vote: Support
+Date: 2025-05-01
+
+Id: f845c7e3-26d3-11f0-ab66-6f2eaa6c436d
+Name: Nicolas Goaziou
+Type: Member
+Vote: Support
+Date: 2025-04-21
+
+Id: f845c7e4-26d3-11f0-ab66-6f2eaa6c436d
+Name: Noé Lopez
+Type: Member
+Vote: Accept
+Date: 2025-04-21
+
+Id: f845c7e5-26d3-11f0-ab66-6f2eaa6c436d
+Name: Philip McGrath
+Type: Member
+Vote: Support
+Date: 2025-04-30
+
+Id: f845c7e6-26d3-11f0-ab66-6f2eaa6c436d
+Name: pukkamustard
+Type: Member
+
+Id: f845c7e7-26d3-11f0-ab66-6f2eaa6c436d
+Name: Ricardo Wurmus
+Type: Member
+Vote: Accept
+Date: 2025-04-21
+
+Id: f845c7e8-26d3-11f0-ab66-6f2eaa6c436d
+Name: Sharlatan Hellseher
+Type: Member
+Vote: Disapprove
+Date: 2025-04-27
+
+Id: f845c7e9-26d3-11f0-ab66-6f2eaa6c436d
+Name: Simon Tournier
+Type: Member
+Vote: Disapprove
+Date: 2025-04-23
+
+Id: f845c7ea-26d3-11f0-ab66-6f2eaa6c436d
+Name: Steve George
+Type: Member
+Vote: Disapprove
+Date: 2025-04-22
+
+Id: f845c7eb-26d3-11f0-ab66-6f2eaa6c436d
+Name: Sughosha
+Type: Member
+
+Id: f845c7ec-26d3-11f0-ab66-6f2eaa6c436d
+Name: Tanguy Le Carrour
+Type: Member
+Vote: Accept
+Date: 2025-04-27
+
+Id: f845c7ed-26d3-11f0-ab66-6f2eaa6c436d
+Name: Tobias Geerinckx-Rice
+Type: Member
+Vote: Accept
+Date: 2025-05-02
+
+Id: f845c7ee-26d3-11f0-ab66-6f2eaa6c436d
+Name: Vagrant Cascadian
+Type: Member
+Vote: Accept
+Date: 2025-04-21
+
+Id: f845c7ef-26d3-11f0-ab66-6f2eaa6c436d
+Name: Vivien Kraus
+Type: Member
+
+Id: f845c7f0-26d3-11f0-ab66-6f2eaa6c436d
+Name: Wilko Meyer
+Type: Member
+
+Id: f845c7f1-26d3-11f0-ab66-6f2eaa6c436d
+Name: Zheng Junjie
+Type: Member
+
+Id: f845c7f2-26d3-11f0-ab66-6f2eaa6c436d
+Name: 宋文武
+Type: Member
+
+%rec: Observer
+%key: Name
+%type: Id uuid
+%auto: Id
+%mandatory: Declare Date
+%unique: Id Vote
+%sort: Name
+
+Id: 4c06ae40-298a-11f0-ab66-6f2eaa6c436d
+Name: Ashvith Shetty
+Type: Observer
+Declare: Support
+Date: 2025-04-28
+
+Id: 88b30b4c-298d-11f0-ab66-6f2eaa6c436d
+Name: indieterminacy (Jonathan McHugh)
+Type: Observer
+Declare: Accept
+Date: 2025-04-21
+
+Id: 499b5710-298e-11f0-ab66-6f2eaa6c436d
+Name: David Thompson
+Type: Observer
+Declare: Support
+Date: 2025-04-21
+
+Id: e50cdd2c-298e-11f0-ab66-6f2eaa6c436d
+Name: Christopher Howard
+Type: Observer
+Declare: Disapprove
+Date: 2025-04-21
+
+Id: 32084012-298f-11f0-ab66-6f2eaa6c436d
+Name: Gábor Boskovits
+Type: Observer
+Declare: Accept
+Date: 2025-04-21

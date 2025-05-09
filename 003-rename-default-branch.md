@@ -199,3 +199,39 @@ It is unclear, what effect, if any, the name of the default branch has
 to contributor satisfaction.  The choice of a name may well appear
 similar to choosing the colour of a bikeshed.  What constitutes a
 meaningful branch name will inevitably be a matter of opinion.
+
+# Voting Summary - 04-05-2025
+
+Voting pool: last new Team member added on April 14th 2025 [^1]
+Voting tally: [gcd003-20250504-voting-record.rec](https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/voting-records/gcd003-20250504-voting-record.rec)
+
+Member voting:
+
+| Voting Pool | Total Votes | Support | Accept | Disapprove |
+|:-----------:|:-----------:|:-------:|:-------|:----------:|
+|  49         | 29          | 10      | 12     | 7          |
+
+Observer declarations:
+
+| Total Declarations | Support | Accept | Disapprove |
+|:------------------:|:-------:|:------:|:----------:|
+| 5                  | 2       | 2      | 1          |
+
+Voting result:
+
+- 45% (22 votes) voted to pass the GCD
+- 14% voted to disapprove
+- 41% abstained by not voting
+
+Following the GCD process [^2], this GCD is **withdrawn** as it didn't achieve
+consensus.  It may be presented againt to members following further efforts to
+achieve consensus.
+
+## Voting notes and links
+
+[^1]: from git log -p etc/teams.scm
+
+[^2]: [GCD 001](https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/001-gcd-process.md)
+ specifies that "The GCD is *accepted* if (1) at least 25% of all team
+ members–as of the start of the “Deliberation Period”–send a reply, and (2) no
+ one disapproves.  In other cases, the GCD is *withdrawn*"
