@@ -1,0 +1,307 @@
+# GCD Vote recording, counting and summaries
+
+The Guix GCD process records votes in an issue number for that GCD.
+
+There isn't a specific process for tallying the votes on a GCD, or summarising
+them to the group specified in the GCD process: this document records the
+currently used process.
+
+The goal is to have a permanent record for each GCD.  To do that we:
+
+- record the Votes of all team members (Members)
+- record Declarations of other interested people (Observers)
+- put them all into an easy text database in the same repo as the GCD
+- summarise the result and link to it in the GCD
+
+## Record categories
+There are two categories of people who may have voted:
+
+Members who Vote
+:  This is a *Team member* listed in `etc/teams.scm`. They may `Vote` during
+:  the Deliberation Period of the GCD. These votes are counted as part of
+:  the final tally.
+
+Observers who Declare
+:  A *contributor*  who's interested in the GCD may `Declare` a position
+:  during the Deliberation Period. These declarations are not counted as part
+:  of the final tally - though they may inform Team members about wider
+:  opinions in the Guix community.
+
+Note that committers who are **not in a team** will count as Observers.
+
+
+## Voting record
+Create a voting-record file for each GCD, and use [GNU Recutils](https://www.gnu.org/software/recutils/)
+to record the votes.
+
+
+## Creating a GCD voting record file
+The voting pool for a GCD is the team-members as of the date when the GCD
+started. The first thing is to check if anyone has been added to /etc/teams
+after the allowed date:
+
+```
+    cd workspace/guix-src
+    git switch master
+    git fetch
+
+    git log -p etc/teams.scm
+```
+
+To create the voting pool use `etc/teams.scm list-teams`:
+
+```
+    # lists names and sorts them
+    touch gcdNNN-voting-record.rec
+    ./etc/teams.scm list-teams |recsel -P members |sort --unique | cut -d' <' -f1 | awk '{$1=$1;print}' | xargs -i recins --verbose --type=Vote -f Name --value={} -f Type --value="Vote" xxxx-voting-record.rec
+
+# sort it with: 
+    recfix --sort voting-test.rec
+
+    # edit the header of the file to add the other specifications
+    %rec: Member
+    %key: Name
+    %type: Id uuid
+    %auto: Id
+    %mandatory: Name
+    %unique: Id Vote
+    %sort: Name
+```
+
+The header is a specification of which fields are allowed. Each record is of type
+`Member`, and it has a key which is the `Name`: only one record with this
+person's name will be allowed. Each Member record will also have a `Vote` field
+when they vote.  An automatic UUID field is added so that it's easy to delete
+an individual record.
+
+The next step is to add the automatic UUID field.
+```
+    # add auto field
+    recfix --auto <voting-record.rec>
+```
+
+At the bottom of the file under all the voters add the Observer record definition:
+
+```
+    %rec: Observer
+    %key: Name
+    %type: Id uuid
+    %auto: Id
+    #%mandatory: Declare Date
+    %unique: Id Declare
+    %sort: Name
+```
+
+There are some people who contribute to the project but are not members of a 
+Team for various reasons.  Their vote **does not** count towards the final vote,
+but we record their desired declaration to reflect the opinion of the community.
+For this there is a second record type called `Observer` where they `Declare`
+rather than Vote (to make counts easy).
+
+## Names and handles
+Votes are recorded using the `name` that's in /etc/teams and matching it against
+the name that shows in the bug system.
+
+* Some people have name variations in /etc/teams from the name they use
+  in the bug system. Confirm that it's the same person.
+
+* If there's no second name (surname) use the email domain in brackets
+  (e.g. Andrew (example.com)), so that it can be found later.
+
+* If a name can't be matched correctly don't record the vote or declaration
+  and note it in the vote summary document.  Try and contact the person to
+  explain why the vote is not being registered and ask them to align their
+  names in the two systems.
+
+
+## Adding a vote
+The voting record has the names of all legitimate voters, to add a Vote we edit
+the existing `Member` record that exists for them.
+
+To do this go through the voting Issue and for each one add their vote to the
+voting record file: 
+
+```
+
+    export FILE=gcdNNN-voting-record.rec
+    export NAME='Andrew Bot'
+
+    # check that the NAME appears as a voter (type Vote),
+    # using the -e (expression) to look for field Name
+    recsel --case-insensitive -t Member -e "Name = '$NAME'" $FILE
+
+    # if you don't find someone do a double check that the name field from
+    # /etc/teams is matching what the bug system has. Here's a looser search
+    #recsel --case-insensitive -t Member --quick='Andrew' $FILE
+
+    export VOTE='Support'
+    export DATE='2025-05-01'
+
+    # set the record in two steps: first set the Vote field, then the Date field
+    # -f is the field, -S is the value (it creates the field if it's not there)
+    recset --verbose --case-insensitive -t Member -e "Name = '$NAME'" -f Vote -S $VOTE $FILE
+    recset --verbose --case-insensitive -t Member -e "Name = '$NAME'" -f Date -S $DATE $FILE
+
+    # recset doesn't tell you if it failed to find the record to change so
+    # double-check what it was changed to
+    recsel --case-insensitive -t Member -e "Name = '$NAME'" $FILE
+```
+
+
+## Insert an Observer record 
+If someone states an opinion but they are not in ``/etc/teams`` at the start of
+the Deliberation then they are **not** part of the voting pool.  Nonetheless, we
+record their vote to capture the wider opinion within the community.
+
+For this there is an Observer record, which has to be added to the
+voting-record file:
+
+```
+    export NAME='Andrew Bot'
+
+    # check they are not a Member with a loose search in case it's not
+    # matching, and be aware that some people have different names or
+    # nicknames
+    recsel --case-insensitive -t Member --quick="Andrew Bot" $FILE
+
+    export DECLARE='Support'
+    export DATE='2025-05-01'
+
+    # insert the new record of type Observer, note that you have to provide
+    # all the fields
+    recins --verbose --type=Observer -f Name --value="$NAME" \
+      -f Type --value="Observe" -f Declare --value="$DECLARE" \
+      -f Date --value="$DATE" $FILE
+
+    # check that it was inserted successfully by finding them
+    recsel --case-insensitive -t Observer -e "Name = '$NAME'" $FILE
+```
+
+
+## Count all eligible voters
+Voters who are in the voting pool come from the teams.scm file (see above).
+To check the totals do:
+
+```
+    recinf <voting-record-file.rec>
+    49 Vote
+    5 Observer
+```
+This tells us the that **Voting Pool** for the summary is 49 people.
+
+
+## Count of all votes
+From the voting pool we can see the number of people that have lodged a vote
+with: 
+
+```
+    export FILE=gcdNNN-voting-record.rec
+    recsel -C -t Member -P Vote $FILE | wc -l
+```
+This tells us the **Total Votes** for the summary.
+
+
+## Count Votes by type
+The acceptable vote types are `Support`, `Accept` and `Disapprove`.  Check how
+many of each type were received with:
+
+```
+    export FILE=gcdNNN-voting-record.rec
+
+    recsel -t Member -e "Vote = 'Support'" --count $FILE
+    recsel -t Member -e "Vote = 'Accept'" --count $FILE
+    recsel -t Member -e "Vote = 'Disapprove'" --count $FILE
+
+    # this gives you a list of names and vote so you can double check them all
+    recsel -t Member -P "Name,Vote" $FILE
+```
+This provides the Vote field numbers for the summary.
+
+
+## Count Declarations by type
+To record the Declaration do the same thing, again the values are `Support`,
+`Accept` and `Disapprove`:
+
+```
+    recsel -t Observer -e "Declare = 'Support'" --count $FILE
+    recsel -t Observer -e "Declare = 'Accept'" --count $FILE
+    recsel -t Observer -e "Declare = 'Disapprove'" --count $FILE
+
+    # print out the Observer declarations to check them against the Issue
+    recsel -t Observer -P "Name,Declare" $FILE
+```
+This gives numbers for the Observer declarations that go into the summary.
+
+
+## Switch on Mandatory fields
+Recutils can check that records have the right structure by using the special
+fields at the top of each record declaration.  Add them like this:
+
+```
+    %rec: Member
+    %mandatory: Name
+
+    %rec: Observer
+    %mandatory: Declare Date
+```
+Note that for the Member record a `Vote` can't be mandatory because there are
+some in the voting pool that haven't voted
+
+Then to check that the file is correct (there are no odd fields): 
+
+```
+    recfix $FILE
+```
+
+## Calculate and summarise
+A GCD passes if "at least 25% of all team members-as of the start of the
+"Deliberation Period"-send a reply, and (2) no-one disapproves.
+
+Note that `Support` and `Accept` are by definition a positive vote.
+
+Add to the bottom of the GCD a voting summary as follows:
+
+# Voting Summary (dd-mm-yyyy)
+
+Voting pool: last new Team member added on DD MM YYYY [^1]
+Voting tally: [gcdNNN-voting-record.rec](gcdNNN-voting-record.rec)
+
+Members voting:
+
+| Voting Pool | Total Votes | Support | Accept | Disapprove |
+|:-----------:|:-----------:|:-------:|:-------|:----------:|
+| NN          | NN          | NN      | NN     | NN         |
+
+
+Observer declarations:
+
+| Total Declarations | Support | Accept | Disapprove |
+|:------------------:|:-------:|:------:|:----------:|
+| 5                  | 5       | 0      | 0          |
+
+
+Voting result:
+
+- NN% voted to pass
+- 0% disapproved
+- NN% abstained by not voting
+
+[As more than 25% of members voted to pass, and there were no disapprovals [^2]
+this GCD is **accepted** as final and may now be implemented.]
+
+[Following the GCD process [^2], this GCD is withdrawn as it didn't achieve
+consensus.  It may be presented againt to members following further efforts to
+achieve consensus.]
+
+## Voting notes and links
+
+[^1]: from git log -p etc/teams.scm
+
+[^2]: [GCD 001](https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/001-gcd-process.md)
+ specifies that "The GCD is *accepted* if (1) at least 25% of all team
+ members–as of the start of the “Deliberation Period”–send a reply, and (2) no
+ one disapproves.  In other cases, the GCD is *withdrawn*"
+
+
+
+
