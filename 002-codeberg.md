@@ -534,3 +534,38 @@ As of this writing, Forgejo integration in Cuirass is functional but
 partial (useful configuration options and hardening mechanisms are
 missing) and missing from QA-Frontpage.  This will have to be addressed
 to fully take advantage of the new pull-request workflow.
+
+# Voting Summary (07-05-2025)
+
+Voting pool: last new Team member added on April 14th 2025 [^1]
+Voting tally: [gcd002-voting-record.rec](voting-records/gcd002-voting-record.rec)
+
+Members voting:
+
+| Voting Pool | Total Votes | Support | Accept | Disapprove |
+|:-----------:|:-----------:|:-------:|:-------|:----------:|
+|  49         | 33          | 24      | 9      | 0          |
+
+Observer declarations:
+
+| Total Declarations | Support | Accept | Disapprove |
+|:------------------:|:-------:|:------:|:----------:|
+| 7                  | 7       | 0      | 0          |
+
+Voting result:
+
+- 67% (33 votes) voted to pass the GCD
+- 0% disapproved
+- 33% abstained by not voting
+
+As more than 25% of members voted to pass, and there were no disapprovals [^2]
+this GCD is **accepted** as final and may now be implemented.
+
+## Voting notes and links
+
+[^1]: from git log -p etc/teams.scm
+
+[^2]: [GCD 001] (https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/001-gcd-process.md)
+ specifies that "The GCD is *accepted* if (1) at least 25% of all team
+ members–as of the start of the “Deliberation Period”–send a reply, and (2) no
+ one disapproves.  In other cases, the GCD is *withdrawn*"
