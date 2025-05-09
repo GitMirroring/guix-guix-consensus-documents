@@ -538,7 +538,7 @@ to fully take advantage of the new pull-request workflow.
 # Voting Summary (07-05-2025)
 
 Voting pool: last new Team member added on April 14th 2025 [^1]
-Voting tally: [gcd002-voting-record.rec](voting-records/gcd002-voting-record.rec)
+Voting tally: [gcd002-20250507-voting-record.rec](https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/voting-records/gcd002-20250507-voting-record.rec)
 
 Members voting:
 

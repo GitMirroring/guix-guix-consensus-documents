@@ -53,8 +53,17 @@ To create the voting pool use `etc/teams.scm list-teams`:
 ```
     # lists names and sorts them
     touch gcdNNN-voting-record.rec
-    ./etc/teams.scm list-teams |recsel -P members |sort --unique | cut -d' <' -f1 | awk '{$1=$1;print}' | xargs -i recins --verbose --type=Vote -f Name --value={} -f Type --value="Vote" xxxx-voting-record.rec
+    ./etc/teams.scm list-teams |recsel -P members |sort --unique | cut -d' <' -f1 | awk '{$1=$1;print}' | xargs -i recins --verbose --type=Vote -f Name --value={} -f Type --value="Vote" gcdxxx-YYYYMMDD-voting-record.rec
+```
 
+The YYYYMMDD is the date when voting will close on the GCD, this is 14 days
+after the start of the Deliberation Period. It's dated because a GCD could
+have multiple votes. To make life easier use UTC counting from the day when the
+proposer send the vote notification.
+
+Organise the record like this:
+
+```
 # sort it with: 
     recfix --sort voting-test.rec
 
@@ -264,7 +273,7 @@ Add to the bottom of the GCD a voting summary as follows:
 # Voting Summary (dd-mm-yyyy)
 
 Voting pool: last new Team member added on DD MM YYYY [^1]
-Voting tally: [gcdNNN-voting-record.rec](gcdNNN-voting-record.rec)
+Voting tally: [gcdNNN-YYYYMMDD-voting-record.rec](https://git.savannah.gnu.org/cgit/guix/guix-consensus-documents.git/tree/voting-records/gcdNNN-YYYYMMYY-voting-record.rec)
 
 Members voting:
 
@@ -301,7 +310,4 @@ achieve consensus.]
  specifies that "The GCD is *accepted* if (1) at least 25% of all team
  members–as of the start of the “Deliberation Period”–send a reply, and (2) no
  one disapproves.  In other cases, the GCD is *withdrawn*"
-
-
-
 
